@@ -1,0 +1,3 @@
+We initially attempted to integrate the VGA code at https://github.com/hallbe4/Chutes_And_Ladders/wiki/Getting-The-VGA-To-Work, a working project in a previous ECE287 class.  We used that code as a guide to writing our own VGA controlling module and subsequent modules.  That did not work, and our monitor instead would turn off at any attempt to run our program on the FPGA.  
+
+With time becoming an issue in the completion of our project, we turned to fellow classmates Ben Shaffer and Grant Picker and their Verilog code.  With their code, we were able to display a single color on the monitor using the VGA.  From there, we were able to create our own individual code to display what was necessary in our project.
