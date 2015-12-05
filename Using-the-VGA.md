@@ -1,0 +1,1 @@
+Creating the Verilog code that allowed us to connect the FPGA to the monitor using the VGA was the most substantial part of our project.
