@@ -1,1 +1,9 @@
-Creating the Verilog code that allowed us to connect the FPGA to the monitor using the VGA was the most substantial part of our project.
+Creating the Verilog code that allowed us to connect the FPGA to the monitor using the VGA was the most substantial part of our project.  First, we researched several other projects that used the VGA, including those that were not even in Verilog.  The VGA has a standardized format of how to use it and how each signal to the VGA works.
+
+![How the VGA signal works](http://i.stack.imgur.com/HOxky.png)
+
+The diagram above shows how HSync and VSync especially are used.  Something I did not foresee before this project was the front/back porch that occurs off the display area of the monitor.  Using old code, we tried to replicate the results into our own Verilog file.  We spent around a week and a half before Thanksgiving break on the code, and then the first few days back from break as well.  We ran into significant problems attempting to even have the monitor turn on. Through all of our work, this was a constant problem, which made debugging nearly impossible because no error messages were given in Quartus or the monitor, and we couldn't see if there was a problem in the display since nothing showed up.  At a certain point, timing became an issue and we decided that using someone else's code to get the VGA to turn on and display a single color was necessary to complete the rest of the project on time.  The VGA project used is referenced in the "Citations" section of this wiki.  
+
+Now that we had working code that kept the monitor on and displayed a single color over the screen, we could use it as a basis to build our project's user interface.  Debugging for working on our display became much easier because we could now pinpoint what was wrong.  If something looked wrong, we messed with trying an object's position parameters.  If nothing showed up or the monitor wouldn't turn on, the problem caused one of the VGA signals to get out of whack.  This allowed us to determine problems and formulate solutions much faster, leading to quicker results for our project.
+
+***CODE***
