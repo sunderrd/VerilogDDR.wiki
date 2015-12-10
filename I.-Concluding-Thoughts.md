@@ -1,1 +1,7 @@
-This is example text.
+Now that the project is finished, we wanted to remark on a few things that we are interested in pursuing in the future with this project and what we could have done differently.  The first part of the project was making the VGA work.  As stated before, we were unable to create our own code that made the VGA work to our needs.  We ended up having to take the core of someone else's and implement it into our own code.  This for me was the part of the project that I wish we could redo.  My partner and I tried several different methods and put in so much time and effort trying to make the VGA work, I was actually looking forward to that one small change that would suddenly make it all worth while.  With a little more time, I feel that we could have gotten the VGA to work.  
+
+One feature that we would have liked to include given more time was the implementation of audio.  If we could play music through speakers as the levels and notes passed on the screen, it would seem much more realistic and similar to the original Dance Dance Revolution game we were trying to create.  This, like the VGA, seemed like a daunting task and we decided to worry about it if we had time after we had completed the rest of the game.  Unfortunately, we ran out of time to add on this cool feature.  
+
+Luckily, we were able to finish all of the tasks we set out to for this project.  By the end, we had created something that was responsive, fun, and cool to look at. Because of that, my partner and I are proud at what we have accomplished.  
+
+- Scott McCartney & Ryan Sunderhaus
