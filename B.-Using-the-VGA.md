@@ -6,4 +6,44 @@ The diagram above shows how HSync and VSync especially are used.  Something I di
 
 Now that we had working code that kept the monitor on and displayed a single color over the screen, we could use it as a basis to build our project's user interface.  Debugging for working on our display became much easier because we could now pinpoint what was wrong.  If something looked wrong, we messed with trying an object's position parameters.  If nothing showed up or the monitor wouldn't turn on, the problem caused one of the VGA signals to get out of whack.  This allowed us to determine problems and formulate solutions much faster, leading to quicker results for our project.
 
-***CODE***
+    /* --TOP MODULE--
+     * Regulates other modules
+     * Contains main state controller
+     */
+    module VerilogDDR(clk, VGA_R,VGA_B,VGA_G,VGA_BLANK, VGA_SYNC, VGA_HS, VGA_VS, rst, VGA_CLK, HEX0, HEX1,
+    Button3, Button2, Button1, Button0, restart, cue);
+    input Button3, Button2, Button1, Button0;
+    input restart;
+    input clk, rst;
+    output [7:0] VGA_R, VGA_B, VGA_G;
+    output VGA_HS, VGA_VS, VGA_BLANK, VGA_CLK, VGA_SYNC;
+    output [6:0] HEX0, HEX1;
+    output [3:0] cue;
+
+    //--Global wires--// 
+    wire [3:0] but; //buttons
+    wire [30:0] posX, posY;
+    wire [30:0] posL, posU, posD, posR;
+    wire done;
+    wire frame;
+    wire [7:0] score;
+    wire [7:0] VGA_R, VGA_B, VGA_G;
+    reg [2:0] lev; //indicates which level will be played
+    reg play; //state to send graphics module
+    assign but[3:0] = {Button3, Button2, Button1, Button0};
+    assign frame = (posX == 0) && (posY == 0);
+    //--End--//
+
+    //--VGA Controller instantiation--//
+    wire CLK_108;
+    wire hblank, vblank, clkLine;
+
+    clock108(!rst, clk, CLK_108, locked);
+    H_SYNC(CLK_108, VGA_HS, hblank, clkLine, posX);
+    V_SYNC(clkLine, VGA_VS, vblank, posY);
+
+    assign VGA_CLK = CLK_108;
+    assign VGA_BLANK = VGA_VS&VGA_HS;
+    assign VGA_SYNC = 1'b0;
+
+asdf
