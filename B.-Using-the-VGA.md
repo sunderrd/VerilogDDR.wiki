@@ -67,31 +67,31 @@ VGA Controller Modules
 		count <= Xcount + 1;
 	else 
       count <= 0;
-   end 
+    end 
 
-    always @(*) 
-    begin
+     always @(*) 
+     begin
 	if (count == 0)
 		new1 = 1;
 	else
 		new1 = 0;
-   end 
+    end 
 
-    always @(*) 
-    begin
+     always @(*) 
+     begin
 	if (count > 1279) 
 		blank = 1;
-   else 
+    else 
 		blank = 0;
-   end
+    end
 
     always @(*) 
     begin
 	if (count < 1328)
 		hsync = 1;
-   else if (count > 1327 && count < 1440)
+    else if (count > 1327 && count < 1440)
 		hsync = 0;
-   else    
+    else    
 		hsync = 1;
 	end
 
@@ -116,17 +116,17 @@ VGA Controller Modules
     begin
 	if (count <  1066)
 		count <= Ycount + 1;
-   else 
+    else 
             count <= 0;
-   end 
+    end 
 
     always @(*) 
     begin
 	if (count < 1024) 
 		blank = 1;
-   else 
+    else 
 		blank = 0;
-   end
+    end
 
     always @(*) 
     begin
