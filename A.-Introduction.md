@@ -3,4 +3,4 @@ outputted onto a monitor via a VGA cable.  We used a DE2 FPGA board for both the
 
 In the following sections of this report, we talk about the various stages and goals we set out to accomplish when we began our project.  Over the course of this project, various challenges and obstacles were encountered, but we ended up creating most of the functionality we described in our proposal.  To start off the report, we wanted to include a finished picture of our setup and the display we created.
 
---Include picture of setup--
+![Our finished setup](https://i.imgur.com/N4uiajA.jpg)
