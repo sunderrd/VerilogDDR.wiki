@@ -46,4 +46,100 @@ Now that we had working code that kept the monitor on and displayed a single col
     assign VGA_BLANK = VGA_VS&VGA_HS;
     assign VGA_SYNC = 1'b0;
 
-asdf
+VGA Controller Modules
+
+     /* --VGA CONTROLLER MODULES--
+     * Controls vga output syncs and clk
+     * Written by Ben Shaffer and Grant Picker
+     */
+    module H_SYNC(clk, hout, bout, newLine, Xcount);
+
+    input clk;
+    output hout, bout, newLine;
+    output [31:0] Xcount;
+	
+    reg [31:0] count = 32'd0;
+    reg hsync, blank, new1;
+
+    always @(posedge clk) 
+    begin
+	if (count <  1688)
+		count <= Xcount + 1;
+	else 
+      count <= 0;
+   end 
+
+    always @(*) 
+    begin
+	if (count == 0)
+		new1 = 1;
+	else
+		new1 = 0;
+   end 
+
+    always @(*) 
+    begin
+	if (count > 1279) 
+		blank = 1;
+   else 
+		blank = 0;
+   end
+
+    always @(*) 
+    begin
+	if (count < 1328)
+		hsync = 1;
+   else if (count > 1327 && count < 1440)
+		hsync = 0;
+   else    
+		hsync = 1;
+	end
+
+    assign Xcount=count;
+    assign hout = hsync;
+    assign bout = blank;
+    assign newLine = new1;
+ 
+    endmodule
+
+
+    module V_SYNC(clk, vout, bout, Ycount);
+
+    input clk;
+    output vout, bout;
+    output [31:0]Ycount; 
+	  
+    reg [31:0] count = 32'd0;
+    reg vsync, blank;
+
+    always @(posedge clk) 
+    begin
+	if (count <  1066)
+		count <= Ycount + 1;
+   else 
+            count <= 0;
+   end 
+
+    always @(*) 
+    begin
+	if (count < 1024) 
+		blank = 1;
+   else 
+		blank = 0;
+   end
+
+    always @(*) 
+    begin
+	if (count < 1025)
+		vsync = 1;
+	else if (count > 1024 && count < 1028)
+		vsync = 0;
+	else    
+		vsync = 1;
+	end
+
+    assign Ycount=count;
+    assign vout = vsync;
+    assign bout = blank;
+
+    endmodule
